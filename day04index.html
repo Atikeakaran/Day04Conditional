@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Gün 4 - Koşullar</h1>
+<p>
+  Koşullu ifadeler, farklı koşullara dayalı kararlar vermek için kullanılır. Varsayılan olarak, JavaScript komut dosyasındaki ifadeler yukarıdan aşağıya doğru uygulanır. İşleme mantığı bunu gerektiriyorsa, ardışık yürütme akışı iki şekilde değiştirilebilir:
+</p>
+<p>
+  <i>Koşullu yürütme:</i> Belirli bir ifade doğruysa, bir veya daha fazla ifadeden oluşan bir blok yürütülür.<br>
+  <i>Tekrarlayan yürütme :</i> Belirli bir ifade doğru olduğu sürece, bir veya daha fazla ifadeden oluşan bir blok tekrar tekrar yürütülecektir. 
+<br>
+<b>Koşullar aşağıdaki yollarla uygulanabilir:</b>
+<ul>
+  <li>if</li>
+  <li>if else</li>
+  <li>if else if else</li>
+  <li>switch</li>
+  <li>ternary operator</li>
+</ul>
+</p><br>
+<p>
+  JavaScript ve diğer programlama dillerinde if anahtar kelimesi, bir koşulun doğru olup olmadığını kontrol etmek ve blok kodunu yürütmek için kullanılır. Bir if koşulu kullanmak oluşturmak için normal parantez ve küme parantezlerine ihtiyaç duyurulur. ({})
+</p>
+<p>
+  / syntax <br>
+if (condition) {<br>
+  // kodun bu kısmı doğru koşul için çalışır<br>
+}<br><br>
+Örnek:<br><br>
+
+let num = 3<br>
+if (num > 0) {<br>
+  console.log(`${num} is a positive number`)<br>
+}<br><br>
+
+// 3 pozitif bir sayıdır<br><br>
+
+Yukarıdaki koşul örneğinde görebileceğiniz gibi 3, 0'dan büyüktür, yani pozitif bir sayıdır. Koşul doğruydu ve kod bloğu yürütüldü. Ancak koşul yanlışsa herhangi bir sonuç göremeyiz.
+<br><br>
+let isRaining = true<br>
+if (isRaining) {<br>
+  console.log('Remember to take your rain coat.')<br>
+}<br><br>
+Aynısı ikinci koşul için de geçerlidir, isRaining false ise if bloğu yürütülmez ve herhangi bir çıktı görmeyiz. Yanlış bir koşulun sonucunu görmek için, else ile başka bir bloğumuz olmalıdır.<br>
+<br>
+<b>If Else</b> <br>
+Koşul doğruysa, ilk blok yürütülür, doğru değilse, else koşul yürütülür.<br>
+
+// syntax<br>
+if (condition) {<br>
+  // kodun bu kısmı doğru koşul için çalışır<br>
+} else {<br>
+  // kodun bu kısmı yanlış koşul için çalışır<br>
+}<br><br>
+let num = 3<br>
+if (num > 0) {<br>
+  console.log(`${num} is a positive number`)<br>
+} else {<br>
+  console.log(`${num} is a negative number`)<br>
+}<br>
+//  3 pozitif bir sayıdır<br>
+<br>
+num = -3<br>
+if (num > 0) {<br>
+  console.log(`${num} is a positive number`)<br>
+} else {<br>
+  console.log(`${num} is a negative number`)<br>
+}<br><br>
+//  -3 negatif bir sayıdır<br><br>
+let isRaining = true<br>
+if (isRaining) {<br>
+  console.log('You need a rain coat.')<br>
+} else {<br>
+  console.log('No need for a rain coat.')<br>
+}<br><br>
+// Bir yağmurluğa ihtiyacın var.<br>
+
+isRaining = false<br>
+if (isRaining) {<br>
+  console.log('You need a rain coat.')<br>
+} else {<br>
+  console.log('No need for a rain coat.')<br>
+}<br>
+// Yağmurluğa gerek yok.<br><br>
+Son koşul yanlıştır, bu nedenle else bloğu yürütülmüştür. Ya ikiden fazla koşulumuz varsa? Bu durumda else if koşullarını kullanırdık.<br>
+
+<h3>If Else if Else </h3>
+Hayatımızda günlük kararlar veririz. Kararları bir veya iki koşulu kontrol ederek değil, birden çok koşula göre veririz. Günlük hayatımızda olduğu gibi programlama da şartlarla doludur. Birden fazla koşulumuz olduğunda else if kullanırız.<br>
+<br>
+// syntax<br>
+if (condition) {<br>
+     // code<br>
+} else if (condition) {<br>
+   // code<br>
+} else {<br>
+    //  code<br>
+}<br>
+<h5>Örnek:</h5>
+
+let a = 0<br>
+if (a > 0) {<br>
+  console.log(`${a} is a positive number`)<br>
+} else if (a < 0) {<br>
+  console.log(`${a} is a negative number`)<br>
+} else if (a == 0) {<br>
+  console.log(`${a} is zero`)<br>
+} else {<br>
+  console.log(`${a} is not a number`)<br>
+}<br><br>
+<b>// if else if else</b><br>
+let weather = 'sunny'<br>
+if (weather === 'rainy') {<br>
+  console.log('You need a rain coat.')<br>
+} else if (weather === 'cloudy') {<br>
+  console.log('It might be cold, you need a jacket.')<br>
+} else if (weather === 'sunny') {<br>
+  console.log('Go out freely.')<br>
+} else {<br>
+  console.log('No need for rain coat.')<br>
+}<br><br>
+
+</p>
+<h3>Switch</h3>
+<p>
+Switch, if else if else için bir alternatiftir. Switch ifadesi bir switch anahtar sözcüğüyle başlar, ardından bir parantez ve kod bloğu gelir. Kod bloğunun içinde farklı durumlarımız olacak. Case bloğu, switch parantezindeki değer vaka değeriyle eşleşirse çalışır. Break ifadesi, koşul yerine getirildikten sonra kod yürütmesini sonlandırmak içindir. Default blok, tüm durumlar koşulu karşılamıyorsa çalışır.
+<br><br>
+switch(caseValue){<br>
+  case 1:<br>
+    // code<br>
+    break<br>
+  case 2:<br>
+   // code<br>
+   break<br>
+  case 3:<br>
+   // code<br>
+   break<br>
+  default:<br>
+   // code<br>
+}<br><br>
+let weather = 'cloudy'<br>
+switch (weather) {<br>
+  case 'rainy':<br>
+    console.log('You need a rain coat.')<br>
+    break<br>
+  case 'cloudy':<br>
+    console.log('It might be cold, you need a jacket.')<br>
+    break<br>
+  case 'sunny':<br>
+    console.log('Go out freely.')<br>
+    break<br>
+  default:<br>
+    console.log('No need for rain coat.')<br>
+}<br><br>
+
+<h4>//Switch Diğer Örnekler</h4> 
+let dayUserInput = prompt('What day is today ?')<br>
+let day = dayUserInput.toLowerCase()<br>
+
+switch (day) {<br>
+  case 'monday':<br>
+    console.log('Today is Monday')<br>
+    break<br>
+  case 'tuesday':<br>
+    console.log('Today is Tuesday')<br> 
+    break<br>
+  case 'wednesday':<br>
+    console.log('Today is Wednesday')<br>
+    break<br>
+  case 'thursday':<br>
+    console.log('Today is Thursday')<br>
+    break<br>
+  case 'friday':<br>
+    console.log('Today is Friday')<br>
+    break<br>
+  case 'saturday':<br>
+    console.log('Today is Saturday')<br>
+    break<br>
+  case 'sunday':<br>
+    console.log('Today is Sunday')<br>
+    break<br>
+  default:<br>
+    console.log('It is not a week day.')<br>
+}<br>
+<h4>// Durumlarda koşulları kullanmak için örnekler</h4>
+
+let num = prompt('Enter number');<br>
+switch (true) {<br>
+  case num > 0:<br>
+    console.log('Number is positive');<br>
+    break;<br>
+  case num == 0:<br>
+    console.log('Numbers is zero');<br>
+    break;<br>
+  case num < 0:<br>
+    console.log('Number is negative');<br>
+    break;<br>
+  default:<br>
+    console.log('Entered value was not a number');<br>  
+}<br><br>
+
+<h3>Ternary Operatörü</h3>
+
+Koşullar yazmanın başka bir yolu da üçlü operatörleri kullanmaktır. Bunu diğer bölümlerde ele aldık, ancak burada da belirtmek gerekir.<br><br>
+
+let isRaining = true<br>
+isRaining<br>
+  ? console.log('You need a rain coat.')<br>
+  : console.log('No need for a rain coat.')<br>
+</p>
+
+
+</body>
+</html>

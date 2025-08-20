@@ -1,0 +1,143 @@
+body {
+  background-color: #121212;
+  font-family: 'Segoe UI', sans-serif;
+  color: #e0e0e0;
+  margin: 0;
+  padding: 20px;
+}
+
+.card {
+
+  background-color: #1e1e1e;
+  border: 1px solid #3949ab; /* Soft mavi kenarlık */
+
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Sol hizalama */
+}
+
+.question {
+  font-weight: bold;
+  color: #90caf9;
+  margin-bottom: 15px;
+}
+
+.user-answer {
+  width: 50%;
+  height: 30px;
+  background-color: #2b2b2b;
+  border: 1px solid #7e57c2; /* Hafif mor ton */
+  color: #fff;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+.user-answer:focus {
+  outline: none;
+  border-color: #c868be; /* Fokus olduğunda daha parlak mor */
+}
+
+.submit {
+     margin-top: 10px;
+  background-color: #3949ab;
+  color: white;
+  border: 1px solid #5c6bc0; /* Mavi tonlu kenarlık */
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+
+
+   margin: 10px;
+    padding: 0.6em 2em;
+    border: none;
+    outline: none;
+    color: rgb(255, 255, 255);
+    background: #111;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+
+}
+.submit:before {
+    content: "";
+    background: linear-gradient(45deg,
+            #ff0000,
+            #ff7300,
+            #fffb00,
+            #48ff00,
+            #00ffd5,
+            #002bff,
+            #7a00ff,
+            #ff00c8,
+            #ff0000);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    -webkit-filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing-button-85 20s linear infinite;
+    transition: opacity 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+
+@keyframes glowing-button-85 {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.submit:after {
+    z-index: -1;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+.submit:hover {
+  background-color: #5c6bc0;
+  border-color: #7986cb; /* Hover’da kenar rengi açılır */
+}
+
+.evaluation {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: #263238;
+  color: #a5d6a7;
+  display: none;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 50%;
+}

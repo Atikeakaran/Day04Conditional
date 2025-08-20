@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Day 04 egzersizleri</title>
+</head>
+
+<body>
+  <h2>
+    Day 04 Egzersiz 01
+  </h2>
+  <div class="card" id="question1">
+    <div class="question">1.1 - Ehliyet için yaşınız kaç?</div>
+    <textarea class="user-answer" id="age1_1" placeholder="Yaşınızı girin:"></textarea>
+    <button class="submit btn1_1">gönder</button>
+    <div class="evaluation" id="e1_1"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <div class="card" id="question1.2">
+    <div class="question">1.2 - Yaş Karşılaştırması</div>
+    <textarea class="user-answer" id="age1_2_1" placeholder="Yaşınızı girin:"></textarea>
+    <textarea class="user-answer" id="age1_2_2" placeholder="Yaşınızı girin:"></textarea>
+    <button class="submit btn1_2">gönder</button>
+    <div class="evaluation" id="e1_2"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <div class="card" id="question1.3">
+    <div class="question">1.3 - değer Karşılaştırması</div>
+    <textarea class="user-answer" id="num1_3_1" placeholder="Değer girin:"></textarea>
+    <textarea class="user-answer" id="num1_3_2" placeholder="Değer girin:"></textarea>
+    <button class="submit btn1_3">gönder</button>
+    <div class="evaluation" id="e1_3"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <div class="card" id="question1.4">
+    <div class="question">1.4 - çift sayı mı?</div>
+    <textarea class="user-answer" id="num1_4" placeholder="Değer girin:"></textarea>
+    <button class="submit btn1_4">gönder</button>
+    <div class="evaluation" id="e1_4"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <h2> Day 04 Egzersiz 02 </h2>
+
+  <div class="card" id="question2.1">
+    <div class="question">2.1 - Puan kodu hesaplama</div>
+    <textarea class="user-answer" id="num2_1" placeholder="Puan girin"></textarea>
+    <button class="submit btn2_1">gönder</button>
+    <div class="evaluation" id="e2_1"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <div class="card" id="question2.2">
+    <div class="question">2.2 - Hangi mevsimdeyiz</div>
+    <textarea class="user-answer" id="num2_2" placeholder="hangi ay"></textarea>
+    <button class="submit btn2_2">gönder</button>
+    <div class="evaluation" id="e2_2"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <div class="card" id="question2.3">
+    <div class="question">2.3 - Bugun günlerden nedir?</div>
+    <textarea class="user-answer" id="num2_3" placeholder="hangi gün"></textarea>
+    <button class="submit btn2_3">gönder</button>
+    <div class="evaluation" id="e2_3"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <h2> Day 04 Egzersiz 03 </h2>
+
+  <div class="card" id="question3.1">
+    <div class="question">3.1 - Hangi ay kaç gün?</div>
+    <textarea class="user-answer" id="num3_1" placeholder="Hangi ay"></textarea>
+    <button class="submit btn3_1">gönder</button>
+    <div class="evaluation" id="e3_1"></div> <!-- Değerlendirme sonucu burada gösterilecek -->
+  </div>
+
+  <script>
+
+    /*
+    1.1- prompt(“Enter your age:”) ile kullanıcı girdisi alın. Kullanıcı 18 veya daha büyükse, geri bildirimde bulunun:'Sürecek kadar yaşlısınız', ancak 18 değilse, 18 yaşına girmesi gereken yıl sayısını beklemeye başlayarak başka bir geri bildirim verin.
+    
+    
+    Enter your age:15
+    You are left with 3 years to drive.
+    */
+
+    document.querySelector('.btn1_1').addEventListener('click', function () {
+      const age1_1 = parseInt(document.getElementById("age1_1").value);
+      const e1_1 = document.getElementById('e1_1');
+
+      if (age1_1 >= 18) {
+        e1_1.textContent = 'Sürecek kadar yaşlısınız.';
+      } else {
+        const yearsLeft = 18 - age1_1;
+        e1_1.textContent = `18 yaşına girmesi gereken ${yearsLeft} yıl var.`;
+      }
+
+      e1_1.style.display = 'block';
+    });
+    /*
+
+1.2-if… else kullanarak myAge ve yourAge değerlerini karşılaştırın. Karşılaştırmaya dayanarak ve sonucu kimin daha yaşlı olduğunu (ben veya siz) belirterek konsola kaydedin. Yaşı girdi olarak almak için komut prompt(“Enter your age:”) kullanın.
+
+Enter your age: 30
+You are 5 years older than me.
+*/
+
+    document.querySelector('.btn1_2').addEventListener('click', function () {
+
+      const e1_2 = document.getElementById('e1_2');
+      const btn1_2 = document.querySelector('.btn1_2');
+      const age1_2_1 = parseInt(document.getElementById("age1_2_1").value);
+      const age1_2_2 = parseInt(document.getElementById("age1_2_2").value);
+
+      if (age1_2_1 > age1_2_2) {
+        e1_2.textContent = `Ben ${age1_2_1 - age1_2_2} yıl daha yaşlıyım.`;
+      } else if (age1_2_1 < age1_2_2) {
+        e1_2.textContent = `Siz ${age1_2_2 - age1_2_1} yıl daha yaşlısınız.`;
+      } else {
+        e1_2.textContent = `Aynı yaştayız.`;
+      }
+      e1_2.style.display = 'block';
+    });
+    /*
+    
+    1.3-a, b'den büyükse, 'a b'den büyüktür', aksi takdirde 'a, b'den küçüktür' döndürür. şekilde uygulamaya çalışın
+    
+    using if else
+    ternary operator.
+      let a = 4
+      let b = 3
+      4 is greater than 3
+    
+*/
+    document.querySelector('.btn1_3').addEventListener('click', function () {
+      const e1_3 = document.getElementById('e1_3');
+      const num1_3_1 = parseInt(document.getElementById("num1_3_1").value);
+      const num1_3_2 = parseInt(document.getElementById("num1_3_2").value);
+
+      if (num1_3_1 > num1_3_2) {
+        e1_3.textContent = `${num1_3_1} ${num1_3_2}'den büyüktür.`;
+      } else if (num1_3_1 < num1_3_2) {
+        e1_3.textContent = `${num1_3_1} ${num1_3_2}'den küçüktür.`;
+      } else {
+        e1_3.textContent = `Değerler eşittir.`;
+      }
+      e1_3.style.display = 'block';
+    });
+
+    /*
+        1.4-  Çift sayılar 2'ye tam bölünür kalan sıfırdır. Bir sayının çift olup olmadığını veya JavaScript kullanıp kullanmadığını nasıl kontrol edersiniz?
+        
+        Enter a number: 2
+        2 is an even number
+        
+        Enter a number: 9
+        9 is is an odd number.
+        */
+
+    document.querySelector('.btn1_4').addEventListener('click', function () {
+      const e1_4 = document.getElementById('e1_4');
+      const num1_4 = parseInt(document.getElementById("num1_4").value);
+
+      if (num1_4 % 2 === 0) {
+        e1_4.textContent = `${num1_4} bir çift sayıdır.`;
+      } else {
+        e1_4.textContent = `${num1_4} bir tek sayıdır.`;
+      }
+      e1_4.style.display = 'block';
+    });
+
+    /*
+    Egzersiz: Seviye 2
+    2.1-Öğrencilere puanlarına göre not verebilecek bir kod yazın:
+    
+    80-100, A
+    70-79, B
+    60-69, C
+    50-59, D
+    0-49, F
+*/
+    document.querySelector('.btn2_1').addEventListener('click', function () {
+      const e2_1 = document.getElementById('e2_1');
+      const num2_1 = parseInt(document.getElementById("num2_1").value);
+
+      if (num2_1 >= 80 && num2_1 <= 100) {
+        e2_1.textContent = `Notunuz: A`;
+      } else if (num2_1 >= 70 && num2_1 <= 79) {
+        e2_1.textContent = `Notunuz: B`;
+      } else if (num2_1 >= 60 && num2_1 <= 69) {
+        e2_1.textContent = `Notunuz: C`;
+      } else if (num2_1 >= 50 && num2_1 <= 59) {
+        e2_1.textContent = `Notunuz: D`;
+      } else {
+        e2_1.textContent = `Notunuz: F`;
+      }
+      e2_1.style.display = 'block';
+    });
+
+    /*
+        2.2-Mevsimin Sonbahar, Kış, İlkbahar veya Yaz olup olmadığını kontrol edin. Değerler :
+        
+        Eylül, Ekim veya Kasım, mevsim sonbahardır.
+        Aralık, Ocak veya Şubat, mevsim kıştır.
+        Mart, Nisan veya Mayıs mevsimi bahardır
+        Haziran, Temmuz veya Ağustos, mevsim yazdır
+    */
+
+    document.querySelector('.btn2_2').addEventListener('click', function () {
+      const e2_2 = document.getElementById('e2_2');
+      const num2_2 = document.getElementById("num2_2").value.trim().toLowerCase();
+
+      if (["eylül", "ekim", "kasım"].includes(num2_2)) {
+        e2_2.textContent = `Mevsim: Sonbahar`;
+      } else if (["aralık", "ocak", "şubat"].includes(num2_2)) {
+        e2_2.textContent = `Mevsim: Kış`;
+      } else if (["mart", "nisan", "mayıs"].includes(num2_2)) {
+        e2_2.textContent = `Mevsim: İlkbahar`;
+      } else if (["haziran", "temmuz", "ağustos"].includes(num2_2)) {
+        e2_2.textContent = `Mevsim: Yaz`;
+      } else {
+        e2_2.textContent = `Geçersiz ay adı.`;
+      }
+      e2_2.style.display = 'block';
+    });
+
+    /*
+    
+        2.3-Bir günün hafta sonu mu yoksa iş günü mü olduğunu kontrol edin. Komut dosyanız girdi olarak gün alacaktır.
+        
+            What is the day  today? Saturday
+            Saturday is a weekend.
+        
+            What is the day today? saturDaY
+            Saturday is a weekend.
+        
+            What is the day today? Friday
+            Friday is a working day.
+        
+            What is the day today? FrIDAy
+            Friday is a working day.
+        */
+
+    document.querySelector('.btn2_3').addEventListener('click', function () {
+      const e2_3 = document.getElementById('e2_3');
+      const num2_3 = document.getElementById("num2_3").value.trim().toLowerCase();
+      if (["cumartesi", "pazar"].includes(num2_3)) {
+        e2_3.textContent = `${num2_3} bir hafta sonudur.`;
+      } else if (["pazartesi", "salı", "çarşamba", "perşembe", "cuma"].includes(num2_3)) {
+        e2_3.textContent = `${num2_3} bir iş günüdür.`;
+      } else {
+        e2_3.textContent = `Geçersiz gün adı.`;
+      }
+      e2_3.style.display = 'block';
+    });
+
+    /*
+    
+     Egzersiz: Seviye 3
+     3.1-Bir aydaki gün sayısını söyleyen bir program yazın.
+       Enter a month: January
+       January has 31 days.
+     
+       Enter a month: JANUARY
+       January has 31 day
+     
+       Enter a month: February
+       February has 28 days.
+     
+       Enter a month: FEbruary
+       February has 28 days.
+     Bir aydaki gün sayısını söyleyen bir program yazın, şimdi artık yılı düşünün.*/
+
+    document.querySelector('.btn3_1').addEventListener('click', function () {
+      const e3_1 = document.getElementById('e3_1');
+      const num3_1 = document.getElementById("num3_1").value.trim().toLowerCase();
+    
+      let daysInMonth;
+
+      switch (num3_1) {
+        case "ocak":
+        case "mart":
+        case "mayıs":
+        case "temmuz":
+        case "ağustos":
+        case "ekim":
+        case "aralık":
+          daysInMonth = 31;
+          break;
+        case "şubat":
+          daysInMonth = 28;
+/*           // Artık yıl kontrolü
+          if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+            daysInMonth = 29;
+          } else {
+            daysInMonth = 28;
+          } */
+          break;
+        case "nisan":
+        case "haziran":
+        case "eylül":
+        case "kasım":
+          daysInMonth = 30;
+          break;
+        default:
+          e3_1.textContent = "Geçersiz ay adı.";
+          return; // Geçersiz ay adıysa işlemi sonlandır
+      }
+
+
+      e3_1.textContent = `${num3_1} ${daysInMonth} gün içerir.`;
+      e3_1.style.display = 'block';
+    });
+
+
+
+
+  </script>
+</body>
+
+</html>
